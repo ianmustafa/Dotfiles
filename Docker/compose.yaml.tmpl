@@ -159,11 +159,11 @@ services:
     # user: 1000:1000
     restart: unless-stopped
     ports:
-      - {{ if eq .chezmoi.hostname "Archian" }}6381{{ else }}6379{{ end }}:6379
+      - 6381:6379
     volumes:
       - ./data/redis:/data
     command: redis-server --save 60 1 --loglevel warning{{ if or (eq .chezmoi.hostname "Thinkian") (eq .chezmoi.hostname "Omenian") }} --notify-keyspace-events AKE{{ end }}
-{{ if eq .chezmoi.hostname "Archian" }}
+
   valkey:
     container_name: valkey
     image: valkey/valkey:9-alpine
@@ -176,7 +176,7 @@ services:
     command: valkey-server --save 60 1 --loglevel warning
     healthcheck:
       test: valkey-cli ping | grep -q PONG || exit 1
-{{ end }}
+
   redis-auth:
     container_name: redis-auth
     image: redis:{{ if eq .chezmoi.hostname "Archian" }}7.4-alpine{{ else }}7.4.0-alpine{{ end }}
@@ -196,7 +196,7 @@ services:
     # user: 1000:1000
     # restart: unless-stopped
     ports:
-      - {{ if eq .chezmoi.hostname "Archian" }}6382{{ else }}6380{{ end }}:6379
+      - 6382:6379
     volumes:
       - ./data/keydb:/data
 
@@ -206,7 +206,7 @@ services:
     # user: 1000:1000
     # restart: unless-stopped
     ports:
-      - {{ if eq .chezmoi.hostname "Archian" }}6383{{ else }}6381{{ end }}:6379
+      - 6383:6379
     volumes:
       - ./data/dragonfly:/data
 
