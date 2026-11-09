@@ -155,14 +155,15 @@ services:
 
   redis:
     container_name: redis
-    image: redis:{{ if eq .chezmoi.hostname "Archian" }}7.4-alpine{{ else }}8.10-alpine{{ end }}
+    image: redis:8.10-alpine
     # user: 1000:1000
     restart: unless-stopped
     ports:
       - 6381:6379
     volumes:
       - ./data/redis:/data
-    command: redis-server --save 60 1 --loglevel warning{{ if or (eq .chezmoi.hostname "Thinkian") (eq .chezmoi.hostname "Omenian") }} --notify-keyspace-events AKE{{ end }}
+      - ./config/redis:/usr/local/etc/redis:ro
+    command: redis-server /usr/local/etc/redis/redis.conf
 
   valkey:
     container_name: valkey
@@ -179,7 +180,7 @@ services:
 
   redis-auth:
     container_name: redis-auth
-    image: redis:{{ if eq .chezmoi.hostname "Archian" }}7.4-alpine{{ else }}7.4.0-alpine{{ end }}
+    image: redis:8.10-alpine
     # user: 1000:1000
     # restart: unless-stopped
     ports:
@@ -187,8 +188,8 @@ services:
       - 6380:6379
     volumes:
       - ./data/redis-auth:/data
-      - ./config/redis-auth:/usr/local/etc/redis
-    command: redis-server /usr/local/etc/redis/redis.conf
+      - ./config/redis-auth:/usr/local/etc/redis:ro
+    command: redis-server /usr/local/etc/redis/redis.conf --requirepass ${REDIS_AUTH_PASSWORD:?set REDIS_AUTH_PASSWORD in .env}
 
   keydb:
     container_name: keydb
