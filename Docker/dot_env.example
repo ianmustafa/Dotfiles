@@ -5,6 +5,9 @@ BESZEL_TOKEN=
 # arcane
 ARCANE_SESSION_SECRET=   # Generate: openssl rand -base64 32
 
+# redis-auth
+REDIS_AUTH_PASSWORD=
+
 # mariadb
 MARIADB_ROOT_PASSWORD=
 
