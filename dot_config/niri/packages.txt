@@ -10,3 +10,4 @@ xdg-desktop-portal-gtk
 qt6-wayland
 brightnessctl
 wlr-randr
+wtype

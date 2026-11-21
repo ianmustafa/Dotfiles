@@ -61,18 +61,18 @@
 	      open-floating true
         geometry-corner-radius 4
         default-floating-position x=32 y=32 relative-to="bottom-right"
-{{- if eq .chezmoi.hostname "Omenian" }}
-	      // default-column-width { fixed 854; }
-	      // default-window-height { fixed 480; }
-	      default-column-width { fixed 640; }
-	      default-window-height { fixed 360; }
-{{- else }}
+{{- if eq .chezmoi.hostname "Archian" }}
 	      default-column-width { fixed 854; }
 	      default-window-height { fixed 480; }
-{{- end }}
         min-width 640
-        max-width 1280
         min-height 360
+{{- else }}
+	      default-column-width { fixed 640; }
+	      default-window-height { fixed 360; }
+        min-width 427
+        min-height 240
+{{- end }}
+        max-width 1280
         max-height 720
     }
     window-rule {

@@ -15,6 +15,9 @@ input {
     touchpad {
         tap // Enable tap-to-click
         natural-scroll // Enable natural (macOS-style) scrolling
+{{- if ne .chezmoi.hostname "Omenian" }}
+        dwt
+{{- end }}
     }
 
     mouse {
