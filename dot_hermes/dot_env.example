@@ -1,0 +1,2 @@
+# Hermes credentials (keep real values in ~/.hermes/.env; never commit them)
+HERMES_CUSTOM_9ROUTER_LOCAL_API_KEY=

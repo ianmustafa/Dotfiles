@@ -159,7 +159,7 @@ services:
     # user: 1000:1000
     restart: unless-stopped
     ports:
-      - 6381:6379
+      - 6380:6379
     volumes:
       - ./data/redis:/data
       - ./config/redis:/usr/local/etc/redis:ro
@@ -185,7 +185,7 @@ services:
     # restart: unless-stopped
     ports:
       - 9880:8001
-      - 6380:6379
+      - 6381:6379
     volumes:
       - ./data/redis-auth:/data
       - ./config/redis-auth:/usr/local/etc/redis:ro
@@ -683,17 +683,53 @@ services:
       - traefik.http.routers.stirling.rule=Host(`st.q`,`st.a`,`stirling.archian.ts`)
       - traefik.http.routers.stirling.entrypoints=web
 
+{{ if or (eq .chezmoi.hostname "Omenian") (eq .chezmoi.hostname "Archian") }}
+  sonarqube:
+    container_name: sonarqube
+    image: sonarqube:community
+    hostname: sonarqube
+    read_only: true
+    environment:
+      SONAR_JDBC_URL: ${SONAR_JDBC_URL}
+      SONAR_JDBC_USERNAME: ${SONAR_JDBC_USERNAME}
+      SONAR_JDBC_PASSWORD: ${SONAR_JDBC_PASSWORD}
+    volumes:
+      - ./data/sonarqube/data:/opt/sonarqube/data
+      - ./data/sonarqube/extensions:/opt/sonarqube/extensions
+      - ./data/sonarqube/logs:/opt/sonarqube/logs
+      - ./data/sonarqube/temp:/opt/sonarqube/temp
+    tmpfs:
+      - /tmp:size=256M,mode=1777
+    ports:
+      - 9810:9000
+
   9router:
-    image: decolua/9router:latest
+    image: decolua/9router:0.5.119
     container_name: 9router
+    restart: unless-stopped
     ports:
       - 20128:20128
     volumes:
-      - ./data/9router:/data
+      - ./data/9router:/app/data
+    environment:
+      DATA_DIR: /app/data
+      HEADROOM_URL: http://headroom:8787
+      INITIAL_PASSWORD: ${NINEROUTER_INITIAL_PASS}
+    depends_on:
+      - headroom
+{{- if eq .chezmoi.hostname "Archian" }}
     labels:
       - traefik.enable=true
       - traefik.http.routers.9router.rule=Host(`9r.q`,`9r.a`,`9router.archian.ts`)
       - traefik.http.routers.9router.entrypoints=web
+{{- end }}
+
+  headroom:
+    image: ghcr.io/chopratejas/headroom:latest
+    container_name: headroom
+    ports:
+      - 8787:8787
+{{ end }}
 
   filestash:
     container_name: filestash

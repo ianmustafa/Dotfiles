@@ -164,13 +164,10 @@ binds {
     Mod+Alt+W                           hotkey-overlay-title="Expel window from column (untab)" { expel-window-from-column; }
 
     // ─── Screenshots ───
-    // Print                               hotkey-overlay-title="Screenshot: Area"           { spawn "/home/ian/.local/bin/grimshot" "area"; }
-    // Shift+Print                         hotkey-overlay-title="Screenshot: Active Screen"  { spawn "/home/ian/.local/bin/grimshot" "screen"; }
-    // Ctrl+Print                          hotkey-overlay-title="Screenshot: Active Window"  { spawn "/home/ian/.local/bin/grimshot" "window"; }
-    // Alt+Print                           hotkey-overlay-title="Screenshot: Scrolling Area" { spawn "/home/ian/.local/bin/grimshot" "scroll"; }
-    Print                               { screenshot; }
-    Shift+Print                         { screenshot-screen; }
-    Ctrl+Print                          { screenshot-window; }
+    // Noctalia 5.1+ screenshot tools: capture, annotate, save, and copy.
+    Print                               hotkey-overlay-title="Screenshot: Annotate Area"          { spawn-sh "noctalia msg screenshot-region --annotate --save-to-file --copy-to-clipboard"; }
+    Shift+Print                         hotkey-overlay-title="Screenshot: Annotate Active Screen" { spawn-sh "noctalia msg screenshot-fullscreen --annotate --save-to-file --copy-to-clipboard"; }
+    Ctrl+Print                          hotkey-overlay-title="Screenshot: Annotate Active Window" { spawn-sh "noctalia msg screenshot-window --annotate --save-to-file --copy-to-clipboard"; }
 
     // ─── Emergency Escape Key ───
     // Use this when a fullscreen app blocks your keybinds.
@@ -181,4 +178,7 @@ binds {
     CTRL+ALT+Delete                     { quit; } // Also quits Niri
     Mod+Shift+P                         { power-off-monitors; } // Turn off screens (useful for OLED or privacy)
     Mod+O                               repeat=false { toggle-overview; }
+
+    // Hex voice dictation
+    Mod+Alt+Space                       hotkey-overlay-title="Toggle Hex voice dictation" { spawn-sh "hex dictation toggle"; }
 }

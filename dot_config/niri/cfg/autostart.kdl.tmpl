@@ -1,7 +1,11 @@
 // ────────────── Startup Applications ──────────────
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Miscellaneous#spawn-sh-at-startup
 
+{{- if eq .chezmoi.hostname "Omenian" }}
 spawn-sh-at-startup "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP QT_QPA_PLATFORM QT_QPA_PLATFORMTHEME SSH_AUTH_SOCK SSH_ASKPASS SSH_ASKPASS_REQUIRE"
+{{- else }}
+spawn-sh-at-startup "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE QT_QPA_PLATFORM QT_QPA_PLATFORMTHEME GTK_USE_PORTAL SSH_AUTH_SOCK SSH_ASKPASS SSH_ASKPASS_REQUIRE"
+{{- end }}
 {{ if eq .chezmoi.hostname "Archian" -}}
 spawn-sh-at-startup "while ! busctl --user status org.gnome.Mutter.ScreenCast >/dev/null 2>&1; do sleep 0.2; done; pkill -f xdg-desktop-portal-gnome"
 {{- end }}
