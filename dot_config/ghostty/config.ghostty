@@ -19,3 +19,23 @@ window-padding-y = 8
 background-opacity = 0.8
 background-opacity-cells = true
 background-blur = 20
+
+# Ctrl+Q leader: create splits and navigate between panes
+keybind = ctrl+q>-=new_split:down
+keybind = ctrl+q>/=new_split:right
+
+keybind = ctrl+q>h=goto_split:left
+keybind = ctrl+q>j=goto_split:down
+keybind = ctrl+q>k=goto_split:up
+keybind = ctrl+q>l=goto_split:right
+
+keybind = ctrl+q>left=goto_split:left
+keybind = ctrl+q>down=goto_split:down
+keybind = ctrl+q>up=goto_split:up
+keybind = ctrl+q>right=goto_split:right
+
+# Direct Ctrl+Arrow pane navigation
+keybind = ctrl+left=goto_split:left
+keybind = ctrl+down=goto_split:down
+keybind = ctrl+up=goto_split:up
+keybind = ctrl+right=goto_split:right

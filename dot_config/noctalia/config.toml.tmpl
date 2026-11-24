@@ -190,8 +190,13 @@ source = "wallpaper"
 wallpaper_scheme = "soft"
 
     [theme.templates]
-    builtin_ids = [ "foot", "gtk3", "gtk4", "kcolorscheme", "niri", "qt" ]
+    builtin_ids = [ "foot", "gtk3", "gtk4", "niri", "qt" ]
     community_ids = [ "zen-browser", "telegram", "gimp", "inkscape", "obsidian", "steam", "fastfetch", "obs" ]
+
+    [theme.templates.user.dolphin-view-colors]
+    input_path = "$XDG_CONFIG_HOME/noctalia/templates/dolphin-colors.colors"
+    output_path = "$XDG_CACHE_HOME/noctalia/templates/dolphin-colors.colors"
+    post_action = "kde-color-scheme"
 
 [widget.active_window]
 icon_size = 16
