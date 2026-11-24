@@ -1,5 +1,5 @@
     window-rule {
-        geometry-corner-radius 8 // Set every window radius to 20
+        geometry-corner-radius 6 // Set every window radius to 20
         clip-to-geometry true
     }
 
@@ -175,7 +175,7 @@
     window-rule {
         match app-id="java" title="^[Dd][Bb]eaver"
         open-floating true
-        default-floating-position x=980 y=350 relative-to="top-left"
+        default-floating-position x=0 y=350 relative-to="top"
         default-column-width { fixed 600; }
         default-window-height { fixed 300; }
         geometry-corner-radius 2
@@ -208,8 +208,17 @@
     window-rule {
         match app-id="resolve" title="Project Manager"
         open-floating true
+{{- if or (eq .chezmoi.hostname "Omenian") (eq .chezmoi.hostname "Thinkian") }}
+        default-column-width { fixed 1280; }
+        default-window-height { fixed 800; }
+{{- else }}
         default-column-width { fixed 1440; }
         default-window-height { fixed 900; }
+{{- end }}
+    }
+    window-rule {
+        match app-id="resolve" title="Create New Project"
+        open-floating true
     }
     window-rule {
         match app-id="resolve" title="^DaVinci Resolve"
