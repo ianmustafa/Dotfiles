@@ -1,13 +1,249 @@
 providers:
-  openagentic:
-    baseUrl: https://openagentic.id/api/v1
+  9router:
+    baseUrl: http://100.67.1.1:20128/v1
     api: openai-completions
-    apiKey: "OPENAG..._KEY"
-    discovery:
-      type: openai-models-list
-  griphub:
-    baseUrl: https://griphubrouter.web.id/v1
-    api: openai-completions
-    apiKey: "***"
-    discovery:
-      type: openai-models-list
+    apiKey: OMP_9ROUTER_API_KEY
+    auth: apiKey
+    authHeader: true
+    compat:
+      supportsReasoningEffort: true
+      thinkingFormat: openai
+      stripImageInput: false
+    models:
+      - id: ag/gemini-3.8-flash
+        name: Gemini 3.8 Flash
+        contextWindow: 1048576
+        maxTokens: 65536
+        input: [text, image]
+        supportsTools: true
+        reasoning: true
+        thinking:
+          mode: effort
+          efforts: [minimal, low, medium, high]
+          requiresEffort: true
+      - id: gr/claude-haiku-5.5
+        name: Claude Haiku 5.5
+        contextWindow: 200000
+        maxTokens: 64000
+        input: [text, image]
+        supportsTools: true
+        reasoning: true
+        compat:
+          reasoningDisableMode: none-effort
+      - id: gr/claude-opus-5.5
+        name: Claude Opus 5.5
+        contextWindow: 1000000
+        maxTokens: 128000
+        input: [text, image]
+        supportsTools: true
+        reasoning: true
+      - id: gr/claude-sonnet-5.5
+        name: Claude Sonnet 5.5
+        contextWindow: 1000000
+        maxTokens: 128000
+        input: [text, image]
+        supportsTools: true
+        reasoning: true
+        compat:
+          reasoningDisableMode: none-effort
+      - id: gr/deepseek-v4.1-flash
+        name: DeepSeek V4.1 Flash
+        contextWindow: 1000000
+        maxTokens: 384000
+        input: [text, image]
+        supportsTools: true
+        reasoning: true
+        compat:
+          reasoningDisableMode: none-effort
+      - id: gr/gpt-6-luna
+        name: GPT-6 Luna
+        contextWindow: 1050000
+        maxTokens: 128000
+        input: [text, image]
+        supportsTools: true
+        reasoning: true
+        compat:
+          reasoningDisableMode: none-effort
+      - id: gr/gpt-6.1-sol
+        name: GPT-6.1 Sol
+        contextWindow: 1050000
+        maxTokens: 128000
+        input: [text, image]
+        supportsTools: true
+        reasoning: true
+        compat:
+          reasoningDisableMode: none-effort
+      - id: gr/gpt-6.1-terra
+        name: GPT-6.1 Terra
+        contextWindow: 1050000
+        maxTokens: 128000
+        input: [text, image]
+        supportsTools: true
+        reasoning: true
+        compat:
+          reasoningDisableMode: none-effort
+      - id: cx/gpt-6-astra
+        name: GPT-6 Astra (Codex)
+        contextWindow: 272000
+        maxTokens: 128000
+        input: [text, image]
+        supportsTools: true
+        reasoning: true
+        thinking:
+          mode: effort
+          efforts: [low, medium, high, xhigh, max]
+          requiresEffort: false
+        compat:
+          reasoningDisableMode: none-effort
+      - id: cx/gpt-6-luna
+        name: GPT-6 Luna (Codex)
+        contextWindow: 272000
+        maxTokens: 128000
+        input: [text, image]
+        supportsTools: true
+        reasoning: true
+        thinking:
+          mode: effort
+          efforts: [low, medium, high, xhigh, max]
+          requiresEffort: true
+      - id: cx/gpt-6.1-sol
+        name: GPT-6.1 Sol (Codex)
+        contextWindow: 272000
+        maxTokens: 128000
+        input: [text, image]
+        supportsTools: true
+        reasoning: true
+        thinking:
+          mode: effort
+          efforts: [low, medium, high, xhigh, max]
+          requiresEffort: false
+        compat:
+          reasoningDisableMode: none-effort
+      - id: cx/gpt-6.1-terra
+        name: GPT-6.1 Terra (Codex)
+        contextWindow: 500000
+        maxTokens: 128000
+        input: [text, image]
+        supportsTools: true
+        reasoning: true
+        thinking:
+          mode: effort
+          efforts: [low, medium, high, xhigh, max]
+          requiresEffort: false
+        compat:
+          reasoningDisableMode: none-effort
+      - id: ocg/deepseek-v4.1-flash
+        name: DeepSeek V4.1 Flash (Go)
+        contextWindow: 1000000
+        maxTokens: 384000
+        input: [text, image]
+        supportsTools: true
+        reasoning: true
+        thinking:
+          mode: effort
+          efforts: [low, high, max]
+          requiresEffort: false
+        compat:
+          reasoningDisableMode: none-effort
+      - id: ocg/gpt-5.6-luna
+        name: GPT-5.6 Luna (Go)
+        contextWindow: 1050000
+        maxTokens: 128000
+        input: [text, image]
+        supportsTools: true
+        reasoning: true
+        thinking:
+          mode: effort
+          efforts: [minimal, low, medium, high, xhigh]
+          requiresEffort: false
+        compat:
+          reasoningDisableMode: none-effort
+      - id: ocg/claude-haiku-5-5
+        name: Claude Haiku 5.5 (Go)
+        contextWindow: 1000000
+        maxTokens: 128000
+        input: [text, image]
+        supportsTools: true
+        reasoning: true
+        thinking:
+          mode: effort
+          efforts: [low, medium, high, xhigh, max]
+          requiresEffort: false
+        compat:
+          reasoningDisableMode: none-effort
+      - id: ocg/gemini-4-argon
+        name: Gemini 4 Argon (Go)
+        contextWindow: 1048576
+        maxTokens: 65536
+        input: [text, image]
+        supportsTools: true
+        reasoning: true
+        thinking:
+          mode: effort
+          efforts: [low, medium, high]
+          requiresEffort: true
+      - id: ag/gemini-4-hydrogen
+        name: "Gemini 4 Hydrogen"
+        contextWindow: 1048576
+        maxTokens: 65536
+        input: [text, image]
+        supportsTools: true
+        reasoning: true
+      - id: gr/claude-fable-5.2
+        name: "Claude Fable 5.2"
+        contextWindow: 1000000
+        maxTokens: 128000
+        input: [text, image]
+        supportsTools: true
+        reasoning: true
+      - id: gr/gpt-6-astra
+        name: "Gpt 6 Astra"
+        contextWindow: 1050000
+        maxTokens: 128000
+        input: [text, image]
+        supportsTools: true
+        reasoning: true
+      - id: cx/gpt-6.2-sol
+        name: "Gpt 6.2 Sol"
+        contextWindow: 1050000
+        maxTokens: 128000
+        input: [text, image]
+        supportsTools: true
+        reasoning: true
+        thinking:
+          mode: effort
+          efforts: [low, medium, high, xhigh, max]
+          requiresEffort: false
+      - id: cx/gpt-6.2-astra
+        name: "Gpt 6.2 Astra"
+        contextWindow: 1050000
+        maxTokens: 128000
+        input: [text, image]
+        supportsTools: true
+        reasoning: true
+        thinking:
+          mode: effort
+          efforts: [minimal, low, medium, high, xhigh, max]
+          requiresEffort: false
+      - id: gr/gpt-6.2-sol
+        name: "GPT-6.2 Sol"
+        contextWindow: 1050000
+        maxTokens: 128000
+        input: [text, image]
+        supportsTools: true
+        reasoning: true
+        thinking:
+          mode: effort
+          efforts: [minimal, low, medium, high, xhigh, max]
+          requiresEffort: false
+      - id: gr/gpt-6.2-astra
+        name: "GPT-6.2 Astra"
+        contextWindow: 1050000
+        maxTokens: 128000
+        input: [text, image]
+        supportsTools: true
+        reasoning: true
+        thinking:
+          mode: effort
+          efforts: [minimal, low, medium, high, xhigh, max]
+          requiresEffort: false

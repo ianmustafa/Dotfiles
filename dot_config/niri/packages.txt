@@ -11,3 +11,4 @@ qt6-wayland
 brightnessctl
 wlr-randr
 wtype
+niri-float-sticky

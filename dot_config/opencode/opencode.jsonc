@@ -1,70 +1,1447 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "provider": {
-    "openagentic": {
-      "name": "OpenAgentic",
-      "options": {
-        "baseURL": "https://openagentic.id/api/v1"
+  "providers": {
+    // "openagentic": {
+    //   "name": "OpenAgentic",
+    //   "options": {
+    //     "baseURL": "https://openagentic.id/api/v1"
+    //   },
+    //   "models": {
+    //     "claude-sonnet-4.6": {
+    //       "name": "Claude Sonnet 4.6"
+    //     },
+    //     "claude-opus-4.8": {
+    //       "name": "Claude Opus 4.8"
+    //     },
+    //     "claude-opus-5": {
+    //       "name": "Claude Opus 5"
+    //     },
+    //     "claude-sonnet-4.5": {
+    //       "name": "Claude Sonnet 4.5 (free)"
+    //     },
+    //     "glm-5.3-flash": {
+    //       "name": "GLM 5.3 Flash (free)"
+    //     },
+    //     "qwen3.8-flash-free": {
+    //       "name": "Qwen3.8 Flash (free)"
+    //     },
+    //     "gemini-3.8-flash-high": {
+    //       "name": "Gemini 3.8 Flash High"
+    //     },
+    //   }
+    // },
+    // "guts-ai": {
+    //   "name": "Guts AI",
+    //   "options": {
+    //     "baseURL": "https://api.gutsai.id/v1"
+    //   },
+    //   "models": {
+    //     "claude-haiku-4.5": {
+    //       "name": "Claude Haiku 4.5"
+    //     },
+    //     "claude-sonnet-5": {
+    //       "name": "Claude Sonnet 5"
+    //     },
+    //     "claude-sonnet-4.5": {
+    //       "name": "Claude Sonnet 4.5"
+    //     },
+    //     "claude-opus-5": {
+    //       "name": "Claude Opus 5"
+    //     },
+    //     "claude-opus-4.8": {
+    //       "name": "Claude Opus 4.8"
+    //     },
+    //     "claude-fable-5": {
+    //       "name": "Claude Fable 5"
+    //     },
+    //     "deepseek-v4-flash-0731": {
+    //       "name": "Deepseek v4 Flash 0731"
+    //     },
+    //     "deepseek-v4-pro-0813": {
+    //       "name": "Deepseek v4 Pro 0813"
+    //     },
+    //     "qwen3.8-max": {
+    //       "name": "Qwen3.8 Max"
+    //     },
+    //   }
+    // },
+    // "griphub-router": {
+    //   "name": "GripHub",
+    //   "npm": "@ai-sdk/openai-compatible",
+    //   "options": {
+    //     "baseURL": "https://griphubrouter.web.id/v1",
+    //   },
+    //   "models": {
+    //     "deepseek-v4.1-flash": {
+    //       "name": "Deepseek V4.1 Flash",
+    //       "attachment": true,
+    //       "tool_call": true,
+    //       "reasoning": true,
+    //       "temperature": true,
+    //       "modalities": {
+    //         "input": [
+    //           "text",
+    //           "image"
+    //         ],
+    //         "output": [
+    //           "text"
+    //         ]
+    //       },
+    //       "variants": {
+    //         "none": {
+    //           "disabled": true
+    //         },
+    //         "minimal": {
+    //           "disabled": true
+    //         },
+    //         "low": {
+    //           "disabled": true
+    //         },
+    //         "medium": {
+    //           "disabled": true
+    //         },
+    //         "high": {
+    //           "disabled": true
+    //         },
+    //         "xhigh": {
+    //           "disabled": true
+    //         },
+    //         "max": {
+    //           "disabled": true
+    //         },
+    //         "thinking": {
+    //           "disabled": true
+    //         }
+    //       }
+    //     },
+    //     "gemini-4-argon": {
+    //       "name": "Gemini 4 Argon",
+    //       "attachment": true,
+    //       "tool_call": true,
+    //       "reasoning": true,
+    //       "temperature": true,
+    //       "modalities": {
+    //         "input": [
+    //           "text",
+    //           "image"
+    //         ],
+    //         "output": [
+    //           "text"
+    //         ]
+    //       },
+    //       "variants": {
+    //         "low": {
+    //           "reasoningEffort": "low"
+    //         },
+    //         "medium": {
+    //           "reasoningEffort": "medium"
+    //         },
+    //         "high": {
+    //           "reasoningEffort": "high"
+    //         },
+    //         "xhigh": {
+    //           "reasoningEffort": "xhigh"
+    //         },
+    //         "max": {
+    //           "reasoningEffort": "max"
+    //         }
+    //       }
+    //     },
+    //     "glm-5.3": {
+    //       "name": "GLM 5.3",
+    //       "attachment": true,
+    //       "tool_call": true,
+    //       "reasoning": true,
+    //       "temperature": true,
+    //       "modalities": {
+    //         "input": [
+    //           "text",
+    //           "image"
+    //         ],
+    //         "output": [
+    //           "text"
+    //         ]
+    //       },
+    //       "variants": {
+    //         "none": {
+    //           "disabled": true
+    //         },
+    //         "minimal": {
+    //           "disabled": true
+    //         },
+    //         "low": {
+    //           "reasoningEffort": "low"
+    //         },
+    //         "medium": {
+    //           "reasoningEffort": "medium"
+    //         },
+    //         "high": {
+    //           "reasoningEffort": "high"
+    //         },
+    //         "xhigh": {
+    //           "reasoningEffort": "xhigh"
+    //         },
+    //         "max": {
+    //           "reasoningEffort": "max"
+    //         },
+    //         "thinking": {
+    //           "disabled": true
+    //         }
+    //       }
+    //     }
+    //   }
+    // },
+    // "griphub-router-claude": {
+    //   "name": "GripHub · Claude",
+    //   "npm": "@ai-sdk/anthropic",
+    //   "options": {
+    //     "baseURL": "https://griphubrouter.web.id/v1",
+    //   },
+    //   "models": {
+    //     "claude-fable-5.1": {
+    //       "name": "Claude Fable 5.1",
+    //       "attachment": true,
+    //       "tool_call": true,
+    //       "reasoning": true,
+    //       "temperature": true,
+    //       "modalities": {
+    //         "input": [
+    //           "text",
+    //           "image"
+    //         ],
+    //         "output": [
+    //           "text"
+    //         ]
+    //       },
+    //       "variants": {
+    //         "none": {
+    //           "disabled": true
+    //         },
+    //         "minimal": {
+    //           "disabled": true
+    //         },
+    //         "low": {
+    //           "thinking": {
+    //             "type": "adaptive"
+    //           },
+    //           "effort": "low"
+    //         },
+    //         "medium": {
+    //           "thinking": {
+    //             "type": "adaptive"
+    //           },
+    //           "effort": "medium"
+    //         },
+    //         "high": {
+    //           "thinking": {
+    //             "type": "adaptive"
+    //           },
+    //           "effort": "high"
+    //         },
+    //         "xhigh": {
+    //           "thinking": {
+    //             "type": "adaptive"
+    //           },
+    //           "effort": "xhigh"
+    //         },
+    //         "max": {
+    //           "thinking": {
+    //             "type": "adaptive"
+    //           },
+    //           "effort": "max"
+    //         }
+    //       }
+    //     },
+    //     "claude-opus-5.5": {
+    //       "name": "Claude Opus 5.5",
+    //       "attachment": true,
+    //       "tool_call": true,
+    //       "reasoning": true,
+    //       "temperature": true,
+    //       "modalities": {
+    //         "input": [
+    //           "text",
+    //           "image"
+    //         ],
+    //         "output": [
+    //           "text"
+    //         ]
+    //       },
+    //       "variants": {
+    //         "none": {
+    //           "disabled": true
+    //         },
+    //         "minimal": {
+    //           "disabled": true
+    //         },
+    //         "low": {
+    //           "thinking": {
+    //             "type": "adaptive"
+    //           },
+    //           "effort": "low"
+    //         },
+    //         "medium": {
+    //           "thinking": {
+    //             "type": "adaptive"
+    //           },
+    //           "effort": "medium"
+    //         },
+    //         "high": {
+    //           "thinking": {
+    //             "type": "adaptive"
+    //           },
+    //           "effort": "high"
+    //         },
+    //         "xhigh": {
+    //           "thinking": {
+    //             "type": "adaptive"
+    //           },
+    //           "effort": "xhigh"
+    //         },
+    //         "max": {
+    //           "thinking": {
+    //             "type": "adaptive"
+    //           },
+    //           "effort": "max"
+    //         }
+    //       }
+    //     },
+    //     "claude-sonnet-5.5": {
+    //       "name": "Claude Sonnet 5.5",
+    //       "attachment": true,
+    //       "tool_call": true,
+    //       "reasoning": true,
+    //       "temperature": true,
+    //       "modalities": {
+    //         "input": [
+    //           "text",
+    //           "image"
+    //         ],
+    //         "output": [
+    //           "text"
+    //         ]
+    //       },
+    //       "variants": {
+    //         "none": {
+    //           "disabled": true
+    //         },
+    //         "minimal": {
+    //           "disabled": true
+    //         },
+    //         "low": {
+    //           "thinking": {
+    //             "type": "adaptive"
+    //           },
+    //           "effort": "low"
+    //         },
+    //         "medium": {
+    //           "thinking": {
+    //             "type": "adaptive"
+    //           },
+    //           "effort": "medium"
+    //         },
+    //         "high": {
+    //           "thinking": {
+    //             "type": "adaptive"
+    //           },
+    //           "effort": "high"
+    //         },
+    //         "xhigh": {
+    //           "thinking": {
+    //             "type": "adaptive"
+    //           },
+    //           "effort": "xhigh"
+    //         },
+    //         "max": {
+    //           "thinking": {
+    //             "type": "adaptive"
+    //           },
+    //           "effort": "max"
+    //         }
+    //       }
+    //     },
+    //     "claude-haiku-5.5": {
+    //       "name": "Claude Haiku 5.5",
+    //       "attachment": true,
+    //       "tool_call": true,
+    //       "reasoning": true,
+    //       "temperature": true,
+    //       "modalities": {
+    //         "input": [
+    //           "text",
+    //           "image"
+    //         ],
+    //         "output": [
+    //           "text"
+    //         ]
+    //       },
+    //       "variants": {
+    //         "none": {
+    //           "disabled": true
+    //         },
+    //         "minimal": {
+    //           "disabled": true
+    //         },
+    //         "low": {
+    //           "thinking": {
+    //             "type": "adaptive"
+    //           },
+    //           "effort": "low"
+    //         },
+    //         "medium": {
+    //           "thinking": {
+    //             "type": "adaptive"
+    //           },
+    //           "effort": "medium"
+    //         },
+    //         "high": {
+    //           "thinking": {
+    //             "type": "adaptive"
+    //           },
+    //           "effort": "high"
+    //         },
+    //         "xhigh": {
+    //           "thinking": {
+    //             "type": "adaptive"
+    //           },
+    //           "effort": "xhigh"
+    //         },
+    //         "max": {
+    //           "thinking": {
+    //             "type": "adaptive"
+    //           },
+    //           "effort": "max"
+    //         }
+    //       }
+    //     }
+    //   }
+    // },
+    // "griphub-router-gpt": {
+    //   "name": "GripHub · GPT",
+    //   "npm": "@ai-sdk/openai",
+    //   "options": {
+    //     "baseURL": "https://griphubrouter.web.id/v1",
+    //   },
+    //   "models": {
+    //     "gpt-6-astra": {
+    //       "name": "GPT 6 Astra",
+    //       "attachment": true,
+    //       "tool_call": true,
+    //       "reasoning": true,
+    //       "temperature": true,
+    //       "modalities": {
+    //         "input": [
+    //           "text",
+    //           "image"
+    //         ],
+    //         "output": [
+    //           "text"
+    //         ]
+    //       },
+    //       "variants": {
+    //         "none": {
+    //           "disabled": true
+    //         },
+    //         "minimal": {
+    //           "disabled": true
+    //         },
+    //         "low": {
+    //           "reasoningEffort": "low",
+    //           "reasoningSummary": "auto",
+    //           "include": [
+    //             "reasoning.encrypted_content"
+    //           ]
+    //         },
+    //         "medium": {
+    //           "reasoningEffort": "medium",
+    //           "reasoningSummary": "auto",
+    //           "include": [
+    //             "reasoning.encrypted_content"
+    //           ]
+    //         },
+    //         "high": {
+    //           "reasoningEffort": "high",
+    //           "reasoningSummary": "auto",
+    //           "include": [
+    //             "reasoning.encrypted_content"
+    //           ]
+    //         },
+    //         "xhigh": {
+    //           "reasoningEffort": "xhigh",
+    //           "reasoningSummary": "auto",
+    //           "include": [
+    //             "reasoning.encrypted_content"
+    //           ]
+    //         },
+    //         "max": {
+    //           "reasoningEffort": "max",
+    //           "reasoningSummary": "auto",
+    //           "include": [
+    //             "reasoning.encrypted_content"
+    //           ]
+    //         }
+    //       }
+    //     },
+    //     "gpt-6-sol": {
+    //       "name": "GPT 6 Sol",
+    //       "attachment": true,
+    //       "tool_call": true,
+    //       "reasoning": true,
+    //       "temperature": true,
+    //       "modalities": {
+    //         "input": [
+    //           "text",
+    //           "image"
+    //         ],
+    //         "output": [
+    //           "text"
+    //         ]
+    //       },
+    //       "variants": {
+    //         "none": {
+    //           "disabled": true
+    //         },
+    //         "minimal": {
+    //           "disabled": true
+    //         },
+    //         "low": {
+    //           "reasoningEffort": "low",
+    //           "reasoningSummary": "auto",
+    //           "include": [
+    //             "reasoning.encrypted_content"
+    //           ]
+    //         },
+    //         "medium": {
+    //           "reasoningEffort": "medium",
+    //           "reasoningSummary": "auto",
+    //           "include": [
+    //             "reasoning.encrypted_content"
+    //           ]
+    //         },
+    //         "high": {
+    //           "reasoningEffort": "high",
+    //           "reasoningSummary": "auto",
+    //           "include": [
+    //             "reasoning.encrypted_content"
+    //           ]
+    //         },
+    //         "xhigh": {
+    //           "reasoningEffort": "xhigh",
+    //           "reasoningSummary": "auto",
+    //           "include": [
+    //             "reasoning.encrypted_content"
+    //           ]
+    //         },
+    //         "max": {
+    //           "reasoningEffort": "max",
+    //           "reasoningSummary": "auto",
+    //           "include": [
+    //             "reasoning.encrypted_content"
+    //           ]
+    //         }
+    //       }
+    //     },
+    //     "gpt-6.1-terra": {
+    //       "name": "GPT 6.1 Terra",
+    //       "attachment": true,
+    //       "tool_call": true,
+    //       "reasoning": true,
+    //       "temperature": true,
+    //       "modalities": {
+    //         "input": [
+    //           "text",
+    //           "image"
+    //         ],
+    //         "output": [
+    //           "text"
+    //         ]
+    //       },
+    //       "variants": {
+    //         "none": {
+    //           "disabled": true
+    //         },
+    //         "minimal": {
+    //           "disabled": true
+    //         },
+    //         "low": {
+    //           "reasoningEffort": "low",
+    //           "reasoningSummary": "auto",
+    //           "include": [
+    //             "reasoning.encrypted_content"
+    //           ]
+    //         },
+    //         "medium": {
+    //           "reasoningEffort": "medium",
+    //           "reasoningSummary": "auto",
+    //           "include": [
+    //             "reasoning.encrypted_content"
+    //           ]
+    //         },
+    //         "high": {
+    //           "reasoningEffort": "high",
+    //           "reasoningSummary": "auto",
+    //           "include": [
+    //             "reasoning.encrypted_content"
+    //           ]
+    //         },
+    //         "xhigh": {
+    //           "reasoningEffort": "xhigh",
+    //           "reasoningSummary": "auto",
+    //           "include": [
+    //             "reasoning.encrypted_content"
+    //           ]
+    //         },
+    //         "max": {
+    //           "reasoningEffort": "max",
+    //           "reasoningSummary": "auto",
+    //           "include": [
+    //             "reasoning.encrypted_content"
+    //           ]
+    //         }
+    //       }
+    //     },
+    //     "gpt-6.1-sol": {
+    //       "name": "GPT 6.1 Sol",
+    //       "attachment": true,
+    //       "tool_call": true,
+    //       "reasoning": true,
+    //       "temperature": true,
+    //       "modalities": {
+    //         "input": [
+    //           "text",
+    //           "image"
+    //         ],
+    //         "output": [
+    //           "text"
+    //         ]
+    //       },
+    //       "variants": {
+    //         "none": {
+    //           "disabled": true
+    //         },
+    //         "minimal": {
+    //           "disabled": true
+    //         },
+    //         "low": {
+    //           "reasoningEffort": "low",
+    //           "reasoningSummary": "auto",
+    //           "include": [
+    //             "reasoning.encrypted_content"
+    //           ]
+    //         },
+    //         "medium": {
+    //           "reasoningEffort": "medium",
+    //           "reasoningSummary": "auto",
+    //           "include": [
+    //             "reasoning.encrypted_content"
+    //           ]
+    //         },
+    //         "high": {
+    //           "reasoningEffort": "high",
+    //           "reasoningSummary": "auto",
+    //           "include": [
+    //             "reasoning.encrypted_content"
+    //           ]
+    //         },
+    //         "xhigh": {
+    //           "reasoningEffort": "xhigh",
+    //           "reasoningSummary": "auto",
+    //           "include": [
+    //             "reasoning.encrypted_content"
+    //           ]
+    //         },
+    //         "max": {
+    //           "reasoningEffort": "max",
+    //           "reasoningSummary": "auto",
+    //           "include": [
+    //             "reasoning.encrypted_content"
+    //           ]
+    //         }
+    //       }
+    //     },
+    //     "gpt-6-luna": {
+    //       "name": "GPT 6 Luna",
+    //       "attachment": true,
+    //       "tool_call": true,
+    //       "reasoning": true,
+    //       "temperature": true,
+    //       "modalities": {
+    //         "input": [
+    //           "text",
+    //           "image"
+    //         ],
+    //         "output": [
+    //           "text"
+    //         ]
+    //       },
+    //       "variants": {
+    //         "none": {
+    //           "disabled": true
+    //         },
+    //         "minimal": {
+    //           "disabled": true
+    //         },
+    //         "low": {
+    //           "reasoningEffort": "low",
+    //           "reasoningSummary": "auto",
+    //           "include": [
+    //             "reasoning.encrypted_content"
+    //           ]
+    //         },
+    //         "medium": {
+    //           "reasoningEffort": "medium",
+    //           "reasoningSummary": "auto",
+    //           "include": [
+    //             "reasoning.encrypted_content"
+    //           ]
+    //         },
+    //         "high": {
+    //           "reasoningEffort": "high",
+    //           "reasoningSummary": "auto",
+    //           "include": [
+    //             "reasoning.encrypted_content"
+    //           ]
+    //         },
+    //         "xhigh": {
+    //           "reasoningEffort": "xhigh",
+    //           "reasoningSummary": "auto",
+    //           "include": [
+    //             "reasoning.encrypted_content"
+    //           ]
+    //         },
+    //         "max": {
+    //           "reasoningEffort": "max",
+    //           "reasoningSummary": "auto",
+    //           "include": [
+    //             "reasoning.encrypted_content"
+    //           ]
+    //         }
+    //       }
+    //     }
+    //   }
+    // },
+    "9router": {
+      "name": "9Router",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://100.67.1.1:20128/v1",
+        "apiKey": "{env:OPENCODE_9ROUTER_API_KEY}"
       },
       "models": {
-        "claude-sonnet-4.6": {
-          "name": "Claude Sonnet 4.6"
+        "ag/gemini-4-hydrogen": {
+          "name": "Gemini 4 Hydrogen",
+          "limit": { "context": 1048576, "output": 65536 },
+          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"], "reasoning": { "supported": true } }
         },
-        "claude-opus-4.8": {
-          "name": "Claude Opus 4.8"
+        "cx/gpt-6.2-astra": {
+          "name": "GPT-6.2 Astra (Codex)",
+          "variants": [
+            { "id": "none", "body": { "reasoning_effort": "none" } },
+            { "id": "minimal", "body": { "reasoning_effort": "minimal" } },
+            { "id": "low", "body": { "reasoning_effort": "low" } },
+            { "id": "medium", "body": { "reasoning_effort": "medium" } },
+            { "id": "high", "body": { "reasoning_effort": "high" } },
+            { "id": "xhigh", "body": { "reasoning_effort": "xhigh" } },
+            { "id": "max", "body": { "reasoning_effort": "max" } }
+          ],
+          "limit": { "context": 1050000, "output": 128000 },
+          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"], "reasoning": { "supported": true } }
         },
-        "claude-opus-5": {
-          "name": "Claude Opus 5"
+        "cx/gpt-6.2-sol": {
+          "name": "GPT-6.2 Sol (Codex)",
+          "variants": [
+            { "id": "low", "body": { "reasoning_effort": "low" } },
+            { "id": "medium", "body": { "reasoning_effort": "medium" } },
+            { "id": "high", "body": { "reasoning_effort": "high" } },
+            { "id": "xhigh", "body": { "reasoning_effort": "xhigh" } },
+            { "id": "max", "body": { "reasoning_effort": "max" } }
+          ],
+          "limit": { "context": 1050000, "output": 128000 },
+          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"], "reasoning": { "supported": true } }
         },
-        "claude-sonnet-4.5": {
-          "name": "Claude Sonnet 4.5 (free)"
+        "gr/claude-fable-5.2": {
+          "name": "Claude Fable 5.2",
+          "limit": { "context": 1000000, "output": 128000 },
+          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"], "reasoning": { "supported": true } }
         },
-        "glm-5.3-flash": {
-          "name": "GLM 5.3 Flash (free)"
+        "gr/gpt-6.2-sol": {
+          "name": "GPT-6.2 Sol",
+          "variants": [
+            { "id": "none", "body": { "reasoning_effort": "none" } },
+            { "id": "minimal", "body": { "reasoning_effort": "minimal" } },
+            { "id": "low", "body": { "reasoning_effort": "low" } },
+            { "id": "medium", "body": { "reasoning_effort": "medium" } },
+            { "id": "high", "body": { "reasoning_effort": "high" } },
+            { "id": "xhigh", "body": { "reasoning_effort": "xhigh" } },
+            { "id": "max", "body": { "reasoning_effort": "max" } }
+          ],
+          "limit": { "context": 1050000, "output": 128000 },
+          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"], "reasoning": { "supported": true } }
         },
-        "qwen3.8-flash-free": {
-          "name": "Qwen3.8 Flash (free)"
+        "gr/gpt-6.2-astra": {
+          "name": "GPT-6.2 Astra",
+          "variants": [
+            { "id": "none", "body": { "reasoning_effort": "none" } },
+            { "id": "minimal", "body": { "reasoning_effort": "minimal" } },
+            { "id": "low", "body": { "reasoning_effort": "low" } },
+            { "id": "medium", "body": { "reasoning_effort": "medium" } },
+            { "id": "high", "body": { "reasoning_effort": "high" } },
+            { "id": "xhigh", "body": { "reasoning_effort": "xhigh" } },
+            { "id": "max", "body": { "reasoning_effort": "max" } }
+          ],
+          "limit": { "context": 1050000, "output": 128000 },
+          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"], "reasoning": { "supported": true } }
         },
-        "gemini-3.8-flash-high": {
-          "name": "Gemini 3.8 Flash High"
+        "gr/gpt-6-astra": {
+          "name": "GPT-6 Astra",
+          "limit": { "context": 1050000, "output": 128000 },
+          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"], "reasoning": { "supported": true } }
         },
-      }
-    },
-    "guts-ai": {
-      "name": "Guts AI",
-      "options": {
-        "baseURL": "https://api.gutsai.id/v1"
-      },
-      "models": {
-        "claude-haiku-4.5": {
-          "name": "Claude Haiku 4.5"
+        "ag/gemini-3.8-flash": {
+          "name": "Gemini 3.8 Flash",
+          "variants": [
+            {
+              "id": "minimal",
+              "body": {
+                "reasoning_effort": "minimal"
+              }
+            },
+            {
+              "id": "low",
+              "body": {
+                "reasoning_effort": "low"
+              }
+            },
+            {
+              "id": "medium",
+              "body": {
+                "reasoning_effort": "medium"
+              }
+            },
+            {
+              "id": "high",
+              "body": {
+                "reasoning_effort": "high"
+              }
+            }
+          ],
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          }
         },
-        "claude-sonnet-5": {
-          "name": "Claude Sonnet 5"
+        "gr/claude-haiku-5.5": {
+          "name": "Claude Haiku 5.5",
+          "limit": {
+            "context": 200000,
+            "output": 64000
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            }
+          }
         },
-        "claude-sonnet-4.5": {
-          "name": "Claude Sonnet 4.5"
+        "gr/claude-opus-5.5": {
+          "name": "Claude Opus 5.5",
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          }
         },
-        "claude-opus-5": {
-          "name": "Claude Opus 5"
+        "gr/claude-sonnet-5.5": {
+          "name": "Claude Sonnet 5.5",
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            }
+          }
         },
-        "claude-opus-4.8": {
-          "name": "Claude Opus 4.8"
+        "gr/deepseek-v4.1-flash": {
+          "name": "DeepSeek V4.1 Flash",
+          "variants": [
+            { "id": "none", "body": { "reasoning_effort": "none" } },
+            { "id": "low", "body": { "reasoning_effort": "low" } },
+            { "id": "medium", "body": { "reasoning_effort": "medium" } },
+            { "id": "high", "body": { "reasoning_effort": "high" } },
+            { "id": "xhigh", "body": { "reasoning_effort": "xhigh" } },
+            { "id": "max", "body": { "reasoning_effort": "max" } }
+          ],
+          "limit": {
+            "context": 1000000,
+            "output": 384000
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            }
+          }
         },
-        "claude-fable-5": {
-          "name": "Claude Fable 5"
+        "gr/gpt-6-luna": {
+          "name": "GPT-6 Luna",
+          "limit": {
+            "context": 1050000,
+            "output": 128000
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            }
+          }
         },
-        "deepseek-v4-flash-0731": {
-          "name": "Deepseek v4 Flash 0731"
+        "gr/gpt-6.1-sol": {
+          "name": "GPT-6.1 Sol",
+          "limit": {
+            "context": 1050000,
+            "output": 128000
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            }
+          }
         },
-        "deepseek-v4-pro-0813": {
-          "name": "Deepseek v4 Pro 0813"
+        "gr/gpt-6.1-terra": {
+          "name": "GPT-6.1 Terra",
+          "limit": {
+            "context": 1050000,
+            "output": 128000
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            }
+          }
         },
-        "qwen3.8-max": {
-          "name": "Qwen3.8 Max"
+        "cx/gpt-6-astra": {
+          "name": "GPT-6 Astra (Codex)",
+          "variants": [
+            {
+              "id": "none",
+              "body": {
+                "reasoning_effort": "none"
+              }
+            },
+            {
+              "id": "low",
+              "body": {
+                "reasoning_effort": "low"
+              }
+            },
+            {
+              "id": "medium",
+              "body": {
+                "reasoning_effort": "medium"
+              }
+            },
+            {
+              "id": "high",
+              "body": {
+                "reasoning_effort": "high"
+              }
+            },
+            {
+              "id": "xhigh",
+              "body": {
+                "reasoning_effort": "xhigh"
+              }
+            },
+            {
+              "id": "max",
+              "body": {
+                "reasoning_effort": "max"
+              }
+            }
+          ],
+          "limit": {
+            "context": 272000,
+            "output": 128000
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          }
+        },
+        "cx/gpt-6-luna": {
+          "name": "GPT-6 Luna (Codex)",
+          "variants": [
+            {
+              "id": "low",
+              "body": {
+                "reasoning_effort": "low"
+              }
+            },
+            {
+              "id": "medium",
+              "body": {
+                "reasoning_effort": "medium"
+              }
+            },
+            {
+              "id": "high",
+              "body": {
+                "reasoning_effort": "high"
+              }
+            },
+            {
+              "id": "xhigh",
+              "body": {
+                "reasoning_effort": "xhigh"
+              }
+            },
+            {
+              "id": "max",
+              "body": {
+                "reasoning_effort": "max"
+              }
+            }
+          ],
+          "limit": {
+            "context": 272000,
+            "output": 128000
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          }
+        },
+        "cx/gpt-6.1-sol": {
+          "name": "GPT-6.1 Sol (Codex)",
+          "variants": [
+            {
+              "id": "low",
+              "body": {
+                "reasoning_effort": "low"
+              }
+            },
+            {
+              "id": "medium",
+              "body": {
+                "reasoning_effort": "medium"
+              }
+            },
+            {
+              "id": "high",
+              "body": {
+                "reasoning_effort": "high"
+              }
+            },
+            {
+              "id": "xhigh",
+              "body": {
+                "reasoning_effort": "xhigh"
+              }
+            },
+            {
+              "id": "max",
+              "body": {
+                "reasoning_effort": "max"
+              }
+            }
+          ],
+          "limit": {
+            "context": 272000,
+            "output": 128000
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            }
+          }
+        },
+        "cx/gpt-6.1-terra": {
+          "name": "GPT-6.1 Terra (Codex)",
+          "variants": [
+            {
+              "id": "low",
+              "body": {
+                "reasoning_effort": "low"
+              }
+            },
+            {
+              "id": "medium",
+              "body": {
+                "reasoning_effort": "medium"
+              }
+            },
+            {
+              "id": "high",
+              "body": {
+                "reasoning_effort": "high"
+              }
+            },
+            {
+              "id": "xhigh",
+              "body": {
+                "reasoning_effort": "xhigh"
+              }
+            },
+            {
+              "id": "max",
+              "body": {
+                "reasoning_effort": "max"
+              }
+            }
+          ],
+          "limit": {
+            "context": 500000,
+            "output": 128000
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            }
+          }
+        },
+        "ocg/deepseek-v4.1-flash": {
+          "name": "DeepSeek V4.1 Flash (Go)",
+          "variants": [
+            {
+              "id": "none",
+              "body": {
+                "reasoning_effort": "none"
+              }
+            },
+            {
+              "id": "low",
+              "body": {
+                "reasoning_effort": "low"
+              }
+            },
+            {
+              "id": "high",
+              "body": {
+                "reasoning_effort": "high"
+              }
+            },
+            {
+              "id": "max",
+              "body": {
+                "reasoning_effort": "max"
+              }
+            }
+          ],
+          "limit": {
+            "context": 1000000,
+            "output": 384000
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            }
+          }
+        },
+        "ocg/gpt-5.6-luna": {
+          "name": "GPT-5.6 Luna (Go)",
+          "variants": [
+            {
+              "id": "none",
+              "body": {
+                "reasoning_effort": "none"
+              }
+            },
+            {
+              "id": "minimal",
+              "body": {
+                "reasoning_effort": "minimal"
+              }
+            },
+            {
+              "id": "low",
+              "body": {
+                "reasoning_effort": "low"
+              }
+            },
+            {
+              "id": "medium",
+              "body": {
+                "reasoning_effort": "medium"
+              }
+            },
+            {
+              "id": "high",
+              "body": {
+                "reasoning_effort": "high"
+              }
+            },
+            {
+              "id": "xhigh",
+              "body": {
+                "reasoning_effort": "xhigh"
+              }
+            }
+          ],
+          "limit": {
+            "context": 1050000,
+            "output": 128000
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            }
+          }
+        },
+        "ocg/claude-haiku-5-5": {
+          "name": "Claude Haiku 5.5 (Go)",
+          "variants": [
+            {
+              "id": "none",
+              "body": {
+                "reasoning_effort": "none"
+              }
+            },
+            {
+              "id": "low",
+              "body": {
+                "reasoning_effort": "low"
+              }
+            },
+            {
+              "id": "medium",
+              "body": {
+                "reasoning_effort": "medium"
+              }
+            },
+            {
+              "id": "high",
+              "body": {
+                "reasoning_effort": "high"
+              }
+            },
+            {
+              "id": "xhigh",
+              "body": {
+                "reasoning_effort": "xhigh"
+              }
+            },
+            {
+              "id": "max",
+              "body": {
+                "reasoning_effort": "max"
+              }
+            }
+          ],
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            }
+          }
+        },
+        "ocg/gemini-4-argon": {
+          "name": "Gemini 4 Argon (Go)",
+          "variants": [
+            {
+              "id": "low",
+              "body": {
+                "reasoning_effort": "low"
+              }
+            },
+            {
+              "id": "medium",
+              "body": {
+                "reasoning_effort": "medium"
+              }
+            },
+            {
+              "id": "high",
+              "body": {
+                "reasoning_effort": "high"
+              }
+            }
+          ],
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          }
         },
       }
     },
   },
-  "shell": "/usr/bin/zsh"
+  "agents": {
+    "general": {
+      "model": "9router/gr/deepseek-v4.1-flash#max"
+    },
+    "reviewer": {
+      "description": "Reviews changes for correctness and regressions",
+      "mode": "subagent",
+      "model": "9router/cx/gpt-6.1-terra#medium",
+      "system": "Review the assigned changes for correctness and regressions. Report actionable findings with file and line references. Do not modify files.",
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    }
+  },
+  "shell": "/usr/bin/zsh",
+  "model": "ocg/deepseek-v4.1-flash",
+  "mcp": {
+    "servers": {}
+  }
 }

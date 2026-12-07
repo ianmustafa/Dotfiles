@@ -27,6 +27,7 @@ Docker/build
 .config/wezterm/colors/Noctalia.toml
 
 # OpenCode runtime, dependencies, generated theme, and credentials
+.config/opencode/.env
 .config/opencode/node_modules
 .config/opencode/package.json
 .config/opencode/package-lock.json

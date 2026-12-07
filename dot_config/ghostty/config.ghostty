@@ -33,6 +33,7 @@ keybind = ctrl+q>left=goto_split:left
 keybind = ctrl+q>down=goto_split:down
 keybind = ctrl+q>up=goto_split:up
 keybind = ctrl+q>right=goto_split:right
+keybind = ctrl+q>z=toggle_split_zoom
 
 # Direct Ctrl+Arrow pane navigation
 keybind = ctrl+left=goto_split:left

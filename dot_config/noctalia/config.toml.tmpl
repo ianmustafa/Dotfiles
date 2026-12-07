@@ -190,13 +190,24 @@ source = "wallpaper"
 wallpaper_scheme = "soft"
 
     [theme.templates]
+{{- if eq .chezmoi.hostname "Omenian" }}
+    builtin_ids = [ "foot", "gtk3", "gtk4", "niri" ]
+{{- else }}
     builtin_ids = [ "foot", "gtk3", "gtk4", "niri", "qt" ]
+{{- end }}
     community_ids = [ "zen-browser", "telegram", "gimp", "inkscape", "obsidian", "steam", "fastfetch", "obs" ]
 
+{{- if eq .chezmoi.hostname "Omenian" }}
     [theme.templates.user.dolphin-view-colors]
     input_path = "$XDG_CONFIG_HOME/noctalia/templates/dolphin-colors.colors"
-    output_path = "$XDG_CACHE_HOME/noctalia/templates/dolphin-colors.colors"
+    output_path = "$XDG_DATA_HOME/color-schemes/noctalia.colors"
     post_action = "kde-color-scheme"
+{{- end }}
+
+    [theme.templates.user.qtct-dolphin-rows]
+    input_path = "$XDG_CONFIG_HOME/noctalia/templates/dolphin-qtct.conf"
+    output_path = [ "$XDG_CONFIG_HOME/qt5ct/colors/noctalia.conf", "$XDG_CONFIG_HOME/qt6ct/colors/noctalia.conf" ]
+
 
 [widget.active_window]
 icon_size = 16

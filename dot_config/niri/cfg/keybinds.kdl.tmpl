@@ -20,6 +20,7 @@ binds {
     Mod+S                               hotkey-overlay-title="Open Control Center: noctalia controlCenter" { spawn-sh "noctalia msg panel-toggle control-center"; }
     Mod+Shift+S                         hotkey-overlay-title="Open Settings: noctalia settings" { spawn-sh "noctalia msg settings-toggle"; }
     Mod+ALT+L                           hotkey-overlay-title="Lock Screen: noctalia lock" { spawn-sh "noctalia msg session lock"; }
+    Mod+F12                             hotkey-overlay-title="Lock Screen" { spawn-sh "noctalia msg session lock"; }
     Mod+Shift+Q                         hotkey-overlay-title="Session Menu: noctalia sessionMenu" { spawn-sh "noctalia msg panel-toggle session"; }
     Mod+Slash                           hotkey-overlay-title="Emoji Picker" { spawn-sh "noctalia msg panel-toggle launcher /e"; }
     Mod+Shift+Slash                     hotkey-overlay-title="Unicode Picker" { spawn-sh "noctalia msg panel-toggle launcher /uni"; }
@@ -52,7 +53,7 @@ binds {
     XF86MonBrightnessDown               allow-when-locked=true { spawn-sh "noctalia msg brightness-down"; }
 
     // ─── Window Movement and Focus ───
-    Mod+Q                               { close-window; }
+    Mod+Q                               { spawn-sh "window=$(niri msg -j focused-window) && app=$(printf '%s' \"$window\" | jq -r .app_id) && title=$(printf '%s' \"$window\" | jq -r .title) && if [ \"$app\" = zen ] && [ \"$title\" = Picture-in-Picture ]; then :; else niri msg action close-window; fi"; }
 
     Mod+Left                            { focus-column-left; }
     Mod+H                               { focus-column-left; }
@@ -88,14 +89,24 @@ binds {
     Mod+Shift+CTRL+Down                 { move-column-to-monitor-down; }
 
     // ─── Workspace Switching ───
+{{- if or (eq .chezmoi.hostname "Thinkian") (eq .chezmoi.hostname "Omenian") }}
+    Mod+WheelScrollDown                 cooldown-ms=150 { spawn "/home/ian/.config/niri/focus-nonempty-workspace.sh" "down"; }
+    Mod+WheelScrollUp                   cooldown-ms=150 { spawn "/home/ian/.config/niri/focus-nonempty-workspace.sh" "up"; }
+{{- else }}
     Mod+WheelScrollDown                 cooldown-ms=150 { focus-workspace-down; }
     Mod+WheelScrollUp                   cooldown-ms=150 { focus-workspace-up; }
-{{- if or (eq .chezmoi.hostname "Thinkian") (eq .chezmoi.hostname "Omenian") }}
-    Mod+TouchpadScrollDown              cooldown-ms=150 { focus-workspace-down; }
-    Mod+TouchpadScrollUp                cooldown-ms=150 { focus-workspace-up; }
 {{- end }}
+{{- if or (eq .chezmoi.hostname "Thinkian") (eq .chezmoi.hostname "Omenian") }}
+    Mod+TouchpadScrollDown              cooldown-ms=150 { spawn "/home/ian/.config/niri/focus-nonempty-workspace.sh" "down"; }
+    Mod+TouchpadScrollUp                cooldown-ms=150 { spawn "/home/ian/.config/niri/focus-nonempty-workspace.sh" "up"; }
+{{- end }}
+{{- if or (eq .chezmoi.hostname "Thinkian") (eq .chezmoi.hostname "Omenian") }}
+    Mod+Alt+Down                        cooldown-ms=150 { spawn "/home/ian/.config/niri/focus-nonempty-workspace.sh" "down"; }
+    Mod+Alt+Up                          cooldown-ms=150 { spawn "/home/ian/.config/niri/focus-nonempty-workspace.sh" "up"; }
+{{- else }}
     Mod+Alt+Down                        cooldown-ms=150 { focus-workspace-down; }
     Mod+Alt+Up                          cooldown-ms=150 { focus-workspace-up; }
+{{- end }}
     Mod+CTRL+WheelScrollDown            cooldown-ms=150 { move-column-to-workspace-down; }
     Mod+CTRL+WheelScrollUp              cooldown-ms=150 { move-column-to-workspace-up; }
     Mod+Shift+Alt+Down                  cooldown-ms=150 { move-column-to-workspace-down; }
@@ -119,6 +130,17 @@ binds {
     Mod+CTRL+Shift+WheelScrollDown      { move-column-right; }
     Mod+CTRL+Shift+WheelScrollUp        { move-column-left; }
 
+{{- if or (eq .chezmoi.hostname "Thinkian") (eq .chezmoi.hostname "Omenian") }}
+    Mod+1                               { spawn "/home/ian/.config/niri/focus-nonempty-workspace.sh" "index" "1"; }
+    Mod+2                               { spawn "/home/ian/.config/niri/focus-nonempty-workspace.sh" "index" "2"; }
+    Mod+3                               { spawn "/home/ian/.config/niri/focus-nonempty-workspace.sh" "index" "3"; }
+    Mod+4                               { spawn "/home/ian/.config/niri/focus-nonempty-workspace.sh" "index" "4"; }
+    Mod+5                               { spawn "/home/ian/.config/niri/focus-nonempty-workspace.sh" "index" "5"; }
+    Mod+6                               { spawn "/home/ian/.config/niri/focus-nonempty-workspace.sh" "index" "6"; }
+    Mod+7                               { spawn "/home/ian/.config/niri/focus-nonempty-workspace.sh" "index" "7"; }
+    Mod+8                               { spawn "/home/ian/.config/niri/focus-nonempty-workspace.sh" "index" "8"; }
+    Mod+9                               { spawn "/home/ian/.config/niri/focus-nonempty-workspace.sh" "index" "9"; }
+{{- else }}
     Mod+1                               { focus-workspace 1; }
     Mod+2                               { focus-workspace 2; }
     Mod+3                               { focus-workspace 3; }
@@ -128,6 +150,7 @@ binds {
     Mod+7                               { focus-workspace 7; }
     Mod+8                               { focus-workspace 8; }
     Mod+9                               { focus-workspace 9; }
+{{- end }}
 
     Mod+CTRL+1                          { move-column-to-workspace 1; }
     Mod+CTRL+2                          { move-column-to-workspace 2; }
