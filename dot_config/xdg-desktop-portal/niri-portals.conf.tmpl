@@ -1,0 +1,13 @@
+[preferred]
+default=gnome;gtk;
+org.freedesktop.impl.portal.FileChooser=kde;
+org.freedesktop.impl.portal.Access=gtk;
+org.freedesktop.impl.portal.Notification=gtk;
+org.freedesktop.impl.portal.Secret=gnome-keyring;
+
+{{- if eq .chezmoi.hostname "Archian" }}
+org.freedesktop.impl.portal.AppChooser=gtk;
+org.freedesktop.impl.portal.ScreenCast=gnome;
+org.freedesktop.impl.portal.Screenshot=gnome;
+org.freedesktop.impl.portal.Secret=kwallet;
+{{- end }}
