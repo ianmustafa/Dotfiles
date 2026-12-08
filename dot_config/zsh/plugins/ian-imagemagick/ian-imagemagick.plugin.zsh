@@ -11,7 +11,13 @@ function resizer() {
     local output="$3"
     local quality="${4:-82}" # default
 
-    magick "$input" \
+    local -a input_options
+    case "${input:e:l}" in
+        svg) input_options=(-background none) ;;
+        *) input_options=() ;;
+    esac
+
+    magick "${input_options[@]}" "$input" \
         -strip \
         -thumbnail "$size" \
         -filter Triangle \
@@ -48,7 +54,7 @@ Use at least 320px image (512px recommended).\n";
   mkdir "$2/icons";
   
   echo -e "\n🌄 Creating main favicon...";
-  convert $1 -define icon:auto-resize=64,48,32,16 "$2/icons/favicon.ico";
+  magick -background none "$1" -define icon:auto-resize=64,48,32,16 "$2/icons/favicon.ico";
   
   echo -e "\n🌄 Creating 32px PNG favicon...";
   resizer $1 32 "$2/icons/favicon-32.png";
@@ -81,7 +87,7 @@ Use at least 320px image (512px recommended).\n";
   resizer $1 70 "$2/icons/icon-smalltile.png";
   echo -e "\n🌄 Creating 150px PNG icon-mediumtile and icon-widetile...";
   resizer $1 150 "$2/icons/icon-mediumtile.png";
-  cp "$2/icons/icon-mediumtile.png $2/icons/icon-widetile.png"
+  cp "$2/icons/icon-mediumtile.png" "$2/icons/icon-widetile.png"
   echo -e "\n🌄 Creating 310px PNG icon-largetile...";
   resizer $1 310 "$2/icons/icon-largetile.png";
 

@@ -13,6 +13,7 @@ spawn-at-startup "noctalia"
 spawn-at-startup "kwalletd6"
 spawn-at-startup "/usr/lib/pam_kwallet_init"
 spawn-at-startup "ssh-agent" "-D" "-a" "/run/user/1000/ssh-agent"
+spawn-at-startup "niri-float-sticky" "-app-id" "^zen$" "-title" "^Picture-in-Picture$"
 {{ if or (eq .chezmoi.hostname "Thinkian") (eq .chezmoi.hostname "Omenian") -}}
 // spawn-at-startup "/home/ian/.config/niri/zen-floater.sh"
 {{- end }}
