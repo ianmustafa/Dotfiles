@@ -34,6 +34,12 @@ Docker/build
 .config/opencode/service.json
 .config/opencode/themes/matugen.json
 
+# Hermes runtime state and credentials
+.hermes/.env
+.hermes/auth.json
+.hermes/auth.lock
+.hermes/*-backup-*
+
 # Oh My Pi runtime state and credentials
 .omp/.env
 .omp/autoqa.db
