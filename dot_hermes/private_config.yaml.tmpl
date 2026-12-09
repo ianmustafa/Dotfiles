@@ -1,0 +1,334 @@
+{{ $catalog := includeTemplate ".chezmoitemplates/hermes-9router-models.yaml" . | fromYaml }}
+model:
+  default: {{ if eq .chezmoi.hostname "Omenian" }}gr/gpt-6-luna{{ else }}cx/gpt-6.1-terra{{ end }}
+  provider: custom:9router
+  api_mode: chat_completions
+providers:
+  griphub:
+    name: Griphub
+    base_url: https://griphubrouter.web.id/v1
+    key_env: OPENAI_API_KEY
+    transport: codex_responses
+    discover_models: false
+    default_model: gpt-6-luna
+    models:
+      gpt-6-luna:
+        display_name: GPT 6 Luna
+      gpt-6-astra:
+        display_name: GPT 6 Astra
+      gpt-6-sol:
+        display_name: GPT 6 Sol
+      gpt-6.1-sol:
+        display_name: GPT 6.1 Sol
+  9router: {{ (index $catalog.providers "9router") | toYaml | nindent 4 }}
+    default_model: {{ if eq .chezmoi.hostname "Omenian" }}gr/gpt-6-luna{{ else }}cx/gpt-6.1-terra{{ end }}
+database:
+  journal_mode: wal
+runtime:
+  nofile_soft_limit: 4096
+agent:
+  max_turns: 150
+  verbose: false
+  reasoning_effort: {{ $catalog.agent.reasoning_effort }}
+  personalities: {}
+terminal:
+  backend: local
+  cwd: .
+  timeout: 180
+  home_mode: auto
+  container_cpu: 1
+  container_memory: 5120
+  container_disk: 51200
+  container_persistent: true
+  docker_mount_cwd_to_workspace: false
+  lifetime_seconds: 300
+web:
+  backend: ddgs
+browser:
+  inactivity_timeout: 120
+  headed: true
+  cdp_url: http://localhost:9222
+  extension_control:
+    enabled: false
+  cloud_provider: local
+tool_loop_guardrails:
+  warnings_enabled: true
+  hard_stop_enabled: false
+  warn_after:
+    exact_failure: 2
+    same_tool_failure: 3
+    idempotent_no_progress: 2
+  hard_stop_after:
+    exact_failure: 5
+    same_tool_failure: 8
+    idempotent_no_progress: 5
+compression:
+  enabled: true
+  progress_notices: false
+  threshold: 0.5
+  target_ratio: 0.2
+  protect_last_n: 20
+  min_tail_user_messages: 1
+  max_attempts: 3
+  proactive_prune_tokens: 0
+  proactive_prune_min_result_chars: 8000
+  proactive_prune_min_reclaim_tokens: 4096
+  protect_first_n: 3
+  codex_gpt55_autoraise: true
+  codex_app_server_auto: native
+  codex_responses_native: false
+  codex_responses_compact_threshold: 200000
+  idle_compact_after_seconds: 0
+prompt_caching:
+  cache_ttl: 5m
+auxiliary:
+  vision:
+    provider: griphub-router
+    model: gemini-3.8-flash
+display:
+  compact: false
+  busy_input_mode: interrupt
+  bell_on_complete: false
+  show_reasoning: false
+  background_process_notifications: concise
+  streaming: true
+  skin: default
+  interim_assistant_messages: true
+  tool_progress: all
+  cleanup_progress: false
+  long_running_notifications: true
+  busy_ack_detail: true
+dashboard:
+  theme: cyberpunk
+  basic_auth: null
+  font: jetbrains-mono
+tts:
+  provider: neutts
+stt:
+  enabled: true
+  language: en
+  local:
+    model: base
+  openai:
+    model: whisper-1
+    language: ''
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  memory_char_limit: 2200
+  user_char_limit: 1375
+  nudge_interval: 10
+delegation:
+  max_iterations: 250
+skills:
+  creation_nudge_interval: 15
+kanban:
+  review_dispatch: true
+code_execution:
+  timeout: 300
+  max_tool_calls: 50
+streaming:
+  enabled: true
+onboarding:
+  seen:
+    profile_build_offered: true
+    busy_input_prompt: true
+telemetry:
+  shared_metrics:
+    enabled: false
+updates:
+  pre_update_backup: false
+  backup_keep: 5
+  non_interactive_local_changes: stash
+computer_use:
+  backend: cua
+_config_version: 38
+session_reset:
+  mode: none
+  idle_minutes: 1440
+  at_hour: 4
+group_sessions_per_user: true
+platform_toolsets:
+  cli:
+  - browser
+  - clarify
+  - code_execution
+  - computer_use
+  - context_engine
+  - cronjob
+  - delegation
+  - file
+  - memory
+  - session_search
+  - skills
+  - terminal
+  - todo
+  - vision
+  - web
+  telegram:
+  - bfl
+  - browser
+  - clarify
+  - code_execution
+  - computer_use
+  - cronjob
+  - delegation
+  - file
+  - image_gen
+  - memory
+  - session_search
+  - skills
+  - terminal
+  - todo
+  - tts
+  - vision
+  - web
+  discord:
+  - hermes-discord
+  whatsapp:
+  - hermes-whatsapp
+  slack:
+  - hermes-slack
+  signal:
+  - hermes-signal
+  homeassistant:
+  - hermes-homeassistant
+  qqbot:
+  - hermes-qqbot
+  yuanbao:
+  - hermes-yuanbao
+  teams:
+  - hermes-teams
+  google_chat:
+  - hermes-google_chat
+known_plugin_toolsets:
+  cli:
+  - a2a
+  - spotify
+  telegram:
+  - a2a
+  - spotify
+known_builtin_toolsets:
+  cli:
+  - bfl
+  - browser
+  - clarify
+  - code_execution
+  - computer_use
+  - context_engine
+  - cronjob
+  - delegation
+  - discord
+  - discord_admin
+  - file
+  - homeassistant
+  - image_gen
+  - memory
+  - session_search
+  - skills
+  - spotify
+  - stt
+  - terminal
+  - todo
+  - tts
+  - video
+  - video_gen
+  - vision
+  - web
+  - x_search
+  - yuanbao
+  telegram:
+  - bfl
+  - browser
+  - clarify
+  - code_execution
+  - computer_use
+  - context_engine
+  - cronjob
+  - delegation
+  - discord
+  - discord_admin
+  - file
+  - homeassistant
+  - image_gen
+  - memory
+  - session_search
+  - skills
+  - spotify
+  - stt
+  - terminal
+  - todo
+  - tts
+  - video
+  - video_gen
+  - vision
+  - web
+  - x_search
+  - yuanbao
+custom_providers:
+- name: OpenAgentic
+  base_url: https://openagentic.id/api/v1
+  key_env: HERMES_CUSTOM_OPENAGENTIC_ID_API_KEY
+  model: gemini-3.8-flash-high
+  models:
+    gpt-5.6-sol: {}
+    minimax-m3.1-flash-preview: {}
+    kimi-k3-high: {}
+    ali-qwen-image-plus: {}
+    glm-5.3: {}
+    qwen3.8-max: {}
+    gpt-6-astra: {}
+    ali-z-image-turbo: {}
+    kimi-k3: {}
+    claude-opus-5: {}
+    deepseek-v4-flash: {}
+    gemini-3.8-flash-high: {}
+    deepseek-v4-pro: {}
+    qwen3.8-flash: {}
+    deepseek-v4-pro-0813: {}
+    gpt-6-sol: {}
+    claude-opus-5.5: {}
+    ali-qwen-image-max: {}
+    ali-wan2.7-image-pro: {}
+    gpt-5.6-luna: {}
+    deepseek-v4.1-flash-free: {}
+    gpt-5.6-terra: {}
+    ali-wan2.7-image: {}
+    deepseek-v4-flash-vision-exp: {}
+    gpt-6-luna: {}
+    ali-qwen-image-2.0: {}
+    glm-5.3-flash: {}
+    deepseek-v4.1-flash: {}
+    gpt-6.1-sol: {}
+    ali-qwen-image-2.0-pro: {}
+    claude-haiku-5.5-free: {}
+    claude-haiku-5.5: {}
+    claude-opus-4.8: {}
+    claude-opus-4.8-thinking: {}
+    DeepSeek-V4-Pro: {}
+    flux-2-klein-4b: {}
+  models_discovered: true
+platforms:
+  telegram:
+    enabled: true
+    home_channel:
+      platform: telegram
+      chat_id: '162116785'
+      name: Ian Mustafa
+      user_id: '162116785'
+  api_server:
+    enabled: true
+    host: 0.0.0.0
+    port: 8642
+    api_key: ${API_SERVER_KEY}
+image_gen:
+  provider: openai
+  openai:
+    base_url: https://griphubrouter.web.id/v1
+    key_env: OPENAI_API_KEY
+    model: gpt-image
+mcp_servers:
+  notion:
+    url: https://mcp.notion.com/mcp
+    auth: oauth
+    enabled: true
