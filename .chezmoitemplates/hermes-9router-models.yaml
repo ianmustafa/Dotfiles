@@ -1,0 +1,48 @@
+# Reusable Hermes 9Router provider/model catalog fragment.
+# Include from a full Hermes config template; keep the API key only in ~/.hermes/.env.
+model:
+  default: gr/gpt-6-luna
+  provider: custom:9router
+  api_mode: chat_completions
+
+providers:
+  9router:
+    name: 9Router
+    api: http://100.67.1.1:20128/v1
+    key_env: HERMES_CUSTOM_9ROUTER_LOCAL_API_KEY
+    transport: chat_completions
+    default_model: gr/gpt-6-luna
+    discover_models: true
+    models:
+      cx/gpt-6-astra:
+        display_name: cx/gpt-6-astra
+      cx/gpt-6-luna:
+        display_name: cx/gpt-6-luna
+      cx/gpt-6.1-sol:
+        display_name: cx/gpt-6.1-sol
+      cx/gpt-6.1-terra:
+        display_name: cx/gpt-6.1-terra
+      cx/gpt-6.2-astra:
+        display_name: cx/gpt-6.2-astra
+      cx/gpt-6.2-sol:
+        display_name: cx/gpt-6.2-sol
+      gr/claude-haiku-5.5:
+        display_name: gr/claude-haiku-5.5
+      gr/claude-opus-5.5:
+        display_name: gr/claude-opus-5.5
+      gr/claude-sonnet-5.5:
+        display_name: gr/claude-sonnet-5.5
+      gr/deepseek-v4.1-flash:
+        display_name: gr/deepseek-v4.1-flash
+      gr/gpt-6-luna:
+        display_name: gr/gpt-6-luna
+      gr/gpt-6.1-sol:
+        display_name: gr/gpt-6.1-sol
+      gr/gpt-6.1-terra:
+        display_name: gr/gpt-6.1-terra
+      gr/gpt-6.2-astra:
+        display_name: gr/gpt-6.2-astra
+      gr/gpt-6.2-sol:
+        display_name: gr/gpt-6.2-sol
+      ocg/deepseek-v4.1-flash:
+        display_name: ocg/deepseek-v4.1-flash
