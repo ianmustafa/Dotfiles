@@ -35,6 +35,10 @@ Docker/build
 .config/opencode/themes/matugen.json
 
 # Hermes runtime state and credentials
+{{ if eq .chezmoi.hostname "Thinkian" }}
+.hermes/config.yaml
+.hermes/.env.example
+{{ end }}
 .hermes/.env
 .hermes/auth.json
 .hermes/auth.lock
