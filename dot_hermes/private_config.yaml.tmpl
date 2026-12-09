@@ -20,8 +20,14 @@ providers:
         display_name: GPT 6 Sol
       gpt-6.1-sol:
         display_name: GPT 6.1 Sol
-  9router: {{ (index $catalog.providers "9router") | toYaml | nindent 4 }}
+  9router:
+    name: 9Router
+    api: http://100.67.1.1:20128/v1
+    key_env: HERMES_CUSTOM_9ROUTER_LOCAL_API_KEY
+    transport: chat_completions
     default_model: {{ if eq .chezmoi.hostname "Omenian" }}gr/gpt-6-luna{{ else }}cx/gpt-6.1-terra{{ end }}
+    discover_models: true
+    models:{{ (index $catalog.providers "9router").models | toYaml | nindent 6 }}
 database:
   journal_mode: wal
 runtime:
