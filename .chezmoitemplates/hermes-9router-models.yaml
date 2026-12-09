@@ -1,9 +1,12 @@
 # Reusable Hermes 9Router provider/model catalog fragment.
 # Include from a full Hermes config template; keep the API key only in ~/.hermes/.env.
 model:
-  default: gr/gpt-6-luna
+  default: cx/gpt-6.1-terra
   provider: custom:9router
   api_mode: chat_completions
+
+agent:
+  reasoning_effort: medium
 
 providers:
   9router:
@@ -11,7 +14,7 @@ providers:
     api: http://100.67.1.1:20128/v1
     key_env: HERMES_CUSTOM_9ROUTER_LOCAL_API_KEY
     transport: chat_completions
-    default_model: gr/gpt-6-luna
+    default_model: cx/gpt-6.1-terra
     discover_models: true
     models:
       cx/gpt-6-astra:
